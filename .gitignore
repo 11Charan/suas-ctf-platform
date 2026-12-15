@@ -1,0 +1,27 @@
+.env
+.idea
+.vagrant
+Vagrantfile
+docker-compose.override.yaml
+*.DS_Store
+maps/yarn.lock
+maps/dist/computer.js
+maps/dist/computer.js.map
+infrastructure/virtual-machines/build/
+infrastructure/virtual-machines/packer_cache/
+infrastructure/virtual-machines/*.auto.pkrvars.hcl
+infrastructure/websockify/websockify.exe
+infrastructure/websockify/novnc/node_modules/
+infrastructure/websockify/novnc/dist/
+infrastructure/websockify/websockify-test.exe
+
+# Generated frontend builds
+front/dist/
+website/dist/
+
+# Websockify backup executable
+infrastructure/websockify/websockify.exe~
+
+# Package manager logs
+**/yarn-error.log
+**/npm-debug.log
