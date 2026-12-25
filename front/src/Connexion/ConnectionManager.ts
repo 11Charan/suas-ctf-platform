@@ -7,7 +7,7 @@ import {localUserStore} from "./LocalUserStore";
 import {LocalUser} from "./LocalUser";
 import {Room} from "./Room";
 
-const URL_ROOM_STARTED = '/Floor0/floor0.json';
+const URL_ROOM_STARTED = '/powershell_lab/office_lab.json';
 
 class ConnectionManager {
     private localUser!:LocalUser;
@@ -50,7 +50,13 @@ class ConnectionManager {
             }
             let roomId: string
             if (connexionType === GameConnexionTypes.empty) {
-                const defaultMapUrl = window.location.host.replace('play.', 'maps.') + URL_ROOM_STARTED;
+                let mapsHost = window.location.host;
+                if (mapsHost.indexOf('play.') === 0) {
+                    mapsHost = mapsHost.replace('play.', 'maps.');
+                } else if (mapsHost.indexOf('maps.') !== 0) {
+                    mapsHost = 'maps.' + mapsHost;
+                }
+                const defaultMapUrl = mapsHost + URL_ROOM_STARTED;
                 roomId = urlManager.editUrlForRoom(defaultMapUrl, null, null);
             } else {
                 roomId = window.location.pathname + window.location.hash;
