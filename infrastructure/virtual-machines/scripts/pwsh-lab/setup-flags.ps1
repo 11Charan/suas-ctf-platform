@@ -47,8 +47,8 @@ if (-not (Test-Path $flagDir)) {
 
 # If we need to copy helper scripts from A: (floppy) or fallback to C:\Temp\scripts
 $sourceScripts = $null
-if (Test-Path 'A:\scripts\pwsh-lab') {
-    $sourceScripts = 'A:\scripts\pwsh-lab'
+if (Test-Path 'A:\PWSH-LAB') {
+    $sourceScripts = 'A:\PWSH-LAB'
     Log "Found scripts on A: ($sourceScripts)"
 } else {
     $fallback = 'C:\Temp\scripts\pwsh-lab'

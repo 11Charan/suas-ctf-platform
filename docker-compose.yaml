@@ -9,10 +9,10 @@ services:
       - --entryPoints.websecure.address=:443
       - --log.level=DEBUG
     ports:
-      - "80:80"
-      - "443:443"
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
       # The Web UI (enabled by --api.insecure=true)
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     depends_on:
       - back
       - front

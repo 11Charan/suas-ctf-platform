@@ -141,7 +141,7 @@
       <!--  Administrator Password -->
       <UserAccounts>
         <AdministratorPassword>
-          <Value>P@ssw0rd123!</Value>
+          <Value>${admin_password}</Value>
           <PlainText>true</PlainText>
         </AdministratorPassword>
       </UserAccounts>
@@ -151,7 +151,7 @@
         <Username>Administrator</Username>
         <Enabled>true</Enabled>
         <Password>
-          <Value>P@ssw0rd123!</Value>
+          <Value>${admin_password}</Value>
           <PlainText>true</PlainText>
         </Password>
         <LogonCount>3</LogonCount>

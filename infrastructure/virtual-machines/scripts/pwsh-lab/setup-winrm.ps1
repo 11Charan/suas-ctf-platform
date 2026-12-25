@@ -40,7 +40,6 @@ try {
 
     # 6) WinRM Service
     Set-Service -Name WinRM -StartupType Automatic
-    (Get-Service WinRM).DelayedAutoStart = $true
     Start-Service -Name WinRM
     "[$(Get-Date -Format o)] WinRM service started" | Out-File $Log -Append
 
