@@ -16,6 +16,10 @@ variable "iso_url" {
   default = "path here"
 }
 
+variable "qemu_binary" {
+  type = string
+}
+
 variable "iso_checksum" {
   type    = string
 # you can let the checksum to default ="none" or the true one
@@ -57,6 +61,8 @@ variable "vnc_port" {
 #        Source QEMU
 # =======================
 source "qemu" "winlab" {
+  qemu_binary  = var.qemu_binary
+
   # ISO
   iso_url      = var.iso_url
   iso_checksum = var.iso_checksum
@@ -84,7 +90,11 @@ source "qemu" "winlab" {
   vnc_port_max     = var.vnc_port
 
   # Disk  A:\ (floppy) ->  XML (http/Autounattend.xml) + directory (script/pwsh-lab)
-  floppy_files = ["http/Autounattend.xml"]
+  floppy_content = {
+    "/Autounattend.xml" = templatefile("${path.root}/http/Autounattend.xml", {
+      admin_password = replace(replace(replace(replace(replace(var.admin_password, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"), "\"", "&quot;"), "'", "&apos;")
+    })
+  }
   floppy_dirs  = ["scripts/pwsh-lab"]
 
   # Communicator Windows
@@ -107,7 +117,16 @@ build {
   # check  WinRM répond
   provisioner "powershell" {
     inline = [
-      "Write-Host 'WinRM OK from  Packer'; New-Item -Path C:\\ -Name __packer_ok.txt -ItemType File -Force | Out-Null"
+      "$requiredFlags = @(",
+      "  'flag0.txt', 'flag1.txt', 'flag2_base64.txt', 'flag3_hex.txt',",
+      "  'flag4_reversed.txt', 'flag5_part1.txt', 'flag5_part2.txt',",
+      "  'flag5_part3.txt', 'flag5_part4.txt', 'flag5_part5.txt',",
+      "  'flag6_rot13.txt', 'flag7_rev_b64.txt'",
+      ")",
+      "$missingFlags = @($requiredFlags | Where-Object { -not (Test-Path -LiteralPath (Join-Path 'C:\\CTF' $_)) })",
+      "if ($missingFlags.Count -gt 0) { throw ('CTF flag setup is incomplete: ' + ($missingFlags -join ', ')) }",
+      "Write-Host 'WinRM connected and all 8 CTF flag groups are present'",
+      "New-Item -Path C:\\ -Name __packer_ok.txt -ItemType File -Force | Out-Null"
     ]
   }
 }
