@@ -22,7 +22,7 @@ infrastructure/websockify/websockify-test.exe
 # Generated frontend builds
 front/dist/
 website/dist/
-
+note.txt
 # Websockify backup executable
 infrastructure/websockify/websockify.exe~
 
