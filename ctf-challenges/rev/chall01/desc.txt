@@ -1,0 +1,6 @@
+Challenge Title: Access Denied
+
+Description: Nacht got an authentication program belonging to SMP Technologies. Help Nacht to crack the software
+
+Flag: SUASCTF{SMP_53CUr3_4uTH3nT1c4T10n_53Rv1C3}
+
