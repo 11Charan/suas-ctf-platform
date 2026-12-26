@@ -1,0 +1,7 @@
+Title: Beyond the Firewall
+
+Description: While performing routing security checks at SMP, Licht discovers an undocumented auditing application.
+This application contains confidential corporate operations but with restricted execution.
+Help Licht to crack the auditing tool.
+
+Flag: SUASCTF{4udit_3_4_2718}
