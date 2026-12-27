@@ -1,0 +1,9 @@
+services:
+  pwn:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: pwn-leaked-memo
+    ports:
+      - "9002:9002"
+    restart: unless-stopped

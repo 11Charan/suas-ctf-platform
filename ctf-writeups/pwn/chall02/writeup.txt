@@ -1,0 +1,9 @@
+This is a classic format string vulnerability
+
+The software accepts an input and passes it directly to printf as format string. 
+printf() calls 3 arguments:
+1. Username
+2. Employee Identifier
+3. Secret which is the flag
+
+We just need to get the 3rd argument which can be retrieved using "%2$s"
