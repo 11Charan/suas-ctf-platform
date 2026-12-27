@@ -3,7 +3,7 @@ services:
     build: 
       context: .
       dockerfile: Dockerfile
-    container_name: legacy-maintenance
+    container_name: pwn-legacy-maintenance
     ports:
       - "9001:9001"
     restart: unless-stopped

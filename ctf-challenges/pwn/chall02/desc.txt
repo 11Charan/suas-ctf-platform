@@ -1,0 +1,5 @@
+Title: Leaked Memo
+
+Description: While hacking SMP, Licht and Nacht finds a remote terminal that leaks secrets. 
+
+Flag: SUASCTF{f0rM4T_5tr1ng5_l34k55555}
