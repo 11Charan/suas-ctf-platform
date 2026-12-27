@@ -1,0 +1,6 @@
+Title: Legacy Maintenance
+
+Description: Licht and Nacht discovers a legacy application used by SMP. 
+
+Flag: SUASCTF{FR13ND5H1P_0V3RFL0WSSSSSSSS}
+

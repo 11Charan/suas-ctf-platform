@@ -1,0 +1,4 @@
+Analyzing the binary in gdb or ghidra, will convey you that the request structure is of 32-byte operator along with a code.
+The software accepts the input incorrectly instead of limiting the input capability.
+If we supply input more than 32 bytes along with the code, will get you the access to the server.
+The required code is 0xDEADBEEF since the software uses little endian formatting, the value is represented as EF BE AD DE
