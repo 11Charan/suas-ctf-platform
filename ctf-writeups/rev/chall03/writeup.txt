@@ -1,0 +1,7 @@
+Using strings wont work here so fire up your ghidra and analyze the binary
+
+There are 3 components:
+1. An repeating 4 byte XOR Key: 3A 71 C4 19
+2. Position dependent mask: (i*3 + 0x17) & 0xFF
+
+We have to decode the payload. Feel free to use the decoder script.

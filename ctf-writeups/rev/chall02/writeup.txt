@@ -1,0 +1,15 @@
+Open up ghidra and upload the binary and analyse the flow of the execution
+
+Checks dept, security clearance and audit ticket
+
+Dept is checked by policy & 0x40. So the dept should be 3 which satisfies the condition
+
+Security Clearance is checked by the expression (1U << clearance) & 0x10. This is satisfied when the security clearance is 4
+
+Audit Ticket is checked by the expression which is separated into prefix and suffix
+ prefix + suffix = 45
+ prefix - suffix = 9
+Solving the equation, prefix = 27, suffix= 18
+So the Audit ticket is 2718
+
+When you enter the details correctly, you will get the flag.

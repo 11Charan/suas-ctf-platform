@@ -4,4 +4,4 @@ Description: After discovering Project Hochschule Schmalkalden and the illegal a
 Licht embeds a secret message inside an ordinary application.
 Nacht must reverse engineer the executable, to establish their Alliance
 
-Flag: SUASCTF{L1GHT_MEETS_N1GHT}
+Flag: SUASCTF{light_meet_night}
