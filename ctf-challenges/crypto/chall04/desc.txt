@@ -1,0 +1,5 @@
+Title: VaultRSA - Level Quad
+
+Desc: Congrats conquering the Vault Level 1. Quad Vault is a bit tricky. Will Licht conquer?
+
+Flag: SUASCTF{Qu4D_RSA_C0nqeR3D!!!}

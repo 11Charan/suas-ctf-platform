@@ -1,0 +1,35 @@
+from Crypto.Util.number import *
+from libnum import invmod
+from math import isqrt
+from binascii import unhexlify
+
+
+n=  67068389013858130691237377873215714337619262084221548602844982474936882644155589422941472997788190461157129286849566504348052921685222833118151097494717967462904122355015534784102470404264877962130675634686379017503062539901950403691640239145398060284708280199832005837598983788495585969891231510368228879499
+e=  65537
+cipher=  "3f47fc9d32e1f96d09a5d4890445bc2ee77e9d07ccc0cbd8de79a751291ab768e76d7e91429120dfe492a722f46b82bcda7d997bfabc57e431937bcd7fe9cf4cc54b9ccdcf25d0769f463bdeacd4eec3182c526c38563424370e0189199e9c469fcc72bbbb82d94e158a1b87631244c7a6f68278f6d6c330ee1dbcc16d5f2ce1"
+
+
+a = isqrt(n)
+if a*a < n:
+    a += 1
+
+while True:
+    b2 = a*a - n
+    b = isqrt(b2)
+
+    if b*b == b2:
+        p = a - b
+        q = a + b
+        break
+
+    a += 1
+
+phi = (p-1)*(q-1)
+d = invmod(e, phi)
+
+c = bytes_to_long(unhexlify(cipher))
+m = pow(c, d, n)
+
+flag = long_to_bytes(m)
+
+print("Flag:", flag.decode())
