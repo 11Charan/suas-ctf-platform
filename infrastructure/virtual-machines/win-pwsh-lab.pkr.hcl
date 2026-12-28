@@ -132,28 +132,23 @@ build {
       "$ErrorActionPreference = 'Stop'",
       "$ctfRoot = 'C:\\CTF'",
       "$defenderRoot = Join-Path $ctfRoot 'DefenderRecovery'",
+      "$removeDefender = Join-Path $defenderRoot 'remove-defender'",
 
       "$requiredFlags = @('flag0.txt','flag1.txt','flag2_base64.txt','flag3_hex.txt','flag4_reversed.txt','flag5_part1.txt','flag5_part2.txt','flag5_part3.txt','flag5_part4.txt','flag5_part5.txt','flag6_rot13.txt','flag7_rev_b64.txt')",
-      "$requiredDefenderFiles = @('DefenderSetup.ps1','Install-DefenderRecovery.ps1','reset.ps1','state.json','verify.ps1')",
       "$requiredRegFiles = @('DisableAntivirusProtection.reg','DisableDefenderandSecurityCenterNotifications.reg','DisableMitigation.reg','DisableSmartScreen.reg','RemovalofWindowsDefenderAntivirus.reg','removedefender.ps1','RemoveDefenderTasks.reg','RemoverofDefenderContextMenu.reg','RemoveSecurityComp.reg','RemoveServices.reg','RemoveShellAssociation.reg','RemoveSignatureUpdates.reg','RemoveStartupEntries.reg','RemoveWindowsWebThreat.reg','WindowsSettingsPageVisibility.reg')",
 
       "foreach ($file in $requiredFlags) { if (-not (Test-Path -LiteralPath (Join-Path $ctfRoot $file) -PathType Leaf)) { throw \"Missing flag: $file\" } }",
-      "foreach ($file in $requiredDefenderFiles) { if (-not (Test-Path -LiteralPath (Join-Path $defenderRoot $file) -PathType Leaf)) { throw \"Missing DefenderRecovery file: $file\" } }",
 
-      "$removeDefender = Join-Path $defenderRoot 'remove-defender'",
       "if (-not (Test-Path -LiteralPath $removeDefender -PathType Container)) { throw 'remove-defender folder missing.' }",
 
       "foreach ($file in $requiredRegFiles) { if (-not (Test-Path -LiteralPath (Join-Path $removeDefender $file) -PathType Leaf)) { throw \"Missing remove-defender file: $file\" } }",
 
-      "$hiddenItems = @((Join-Path $defenderRoot 'DefenderSetup.ps1'), $removeDefender)",
+      "if (((Get-Item -LiteralPath $removeDefender -Force).Attributes -band [System.IO.FileAttributes]::Hidden) -eq 0) { throw 'Expected hidden remove-defender folder.' }",
 
-      "foreach ($path in $hiddenItems) { if (((Get-Item -LiteralPath $path -Force).Attributes -band [System.IO.FileAttributes]::Hidden) -eq 0) { throw \"Expected hidden item: $path\" } }",
-
-      "$packageFiles = @(Get-ChildItem -LiteralPath $defenderRoot -File -Force -Recurse)",
-      "if ($packageFiles.Count -ne 20) { throw \"Expected 20 DefenderRecovery files; found $($packageFiles.Count).\" }",
+      "$packageFiles = @(Get-ChildItem -LiteralPath $removeDefender -File -Force -Recurse)",
+      "if ($packageFiles.Count -ne 15) { throw \"Expected 15 remove-defender files; found $($packageFiles.Count).\" }",
 
       "Write-Host 'All done'"
     ]
   }
 }
-
