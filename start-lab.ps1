@@ -170,10 +170,10 @@ if ($ExistingQemu.Count -gt 0) {
     Write-Host 'Starting the Windows lab VM with WHPX and isolated networking...'
     $QemuArguments = @(
         '-machine', 'q35,accel=whpx',
+        '-drive', ('file="{0}",format=qcow2,if=ide' -f $VmDisk),
         '-cpu', 'max',
         '-smp', '2',
         '-m', '4096',
-        '-drive', ('"file=' + $VmDisk + ',format=qcow2,if=ide"'),
         '-display', 'none',
         '-vnc', '127.0.0.1:12',
         '-qmp', "tcp:127.0.0.1:$QmpPort,server=on,wait=off",
