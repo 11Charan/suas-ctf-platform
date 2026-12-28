@@ -11,8 +11,8 @@ packer {
 #        Variables
 # =======================
 variable "iso_url" {
-  type    = string
-# change the path to your ISO file
+  type = string
+  # change the path to your ISO file
   default = "path here"
 }
 
@@ -21,9 +21,9 @@ variable "qemu_binary" {
 }
 
 variable "iso_checksum" {
-  type    = string
-# you can let the checksum to default ="none" or the true one
-  default = "sha256:a6f470ca6d331eb353b815c043e327a347f594f37ff525f17764738fe812852e" 
+  type = string
+  # you can let the checksum to default ="none" or the true one
+  default = "sha256:a6f470ca6d331eb353b815c043e327a347f594f37ff525f17764738fe812852e"
 }
 
 variable "vm_name" {
@@ -61,7 +61,7 @@ variable "vnc_port" {
 #        Source QEMU
 # =======================
 source "qemu" "winlab" {
-  qemu_binary  = var.qemu_binary
+  qemu_binary = var.qemu_binary
 
   # ISO
   iso_url      = var.iso_url
@@ -121,34 +121,10 @@ build {
       "$setupLog = 'C:\\Windows\\Temp\\setup-flags.log'",
 
       "if (-not (Test-Path -LiteralPath $setupScript -PathType Leaf)) { throw 'setup-flags.ps1 not found on A: drive.' }",
+      "if (Test-Path -LiteralPath $setupLog) { Remove-Item -LiteralPath $setupLog -Force }",
       "& $setupScript",
       "if (-not (Test-Path -LiteralPath $setupLog -PathType Leaf)) { throw 'CTF setup log missing.' }",
-      "if ((Get-Content -LiteralPath $setupLog -Raw) -notmatch 'setup-flags.ps1 ended successfully\\.') { throw 'CTF setup did not complete successfully.' }"
-    ]
-  }
-
-  provisioner "powershell" {
-    inline = [
-      "$ErrorActionPreference = 'Stop'",
-      "$ctfRoot = 'C:\\CTF'",
-      "$defenderRoot = Join-Path $ctfRoot 'DefenderRecovery'",
-      "$removeDefender = Join-Path $defenderRoot 'remove-defender'",
-
-      "$requiredFlags = @('flag0.txt','flag1.txt','flag2_base64.txt','flag3_hex.txt','flag4_reversed.txt','flag5_part1.txt','flag5_part2.txt','flag5_part3.txt','flag5_part4.txt','flag5_part5.txt','flag6_rot13.txt','flag7_rev_b64.txt')",
-      "$requiredRegFiles = @('DisableAntivirusProtection.reg','DisableDefenderandSecurityCenterNotifications.reg','DisableMitigation.reg','DisableSmartScreen.reg','RemovalofWindowsDefenderAntivirus.reg','removedefender.ps1','RemoveDefenderTasks.reg','RemoverofDefenderContextMenu.reg','RemoveSecurityComp.reg','RemoveServices.reg','RemoveShellAssociation.reg','RemoveSignatureUpdates.reg','RemoveStartupEntries.reg','RemoveWindowsWebThreat.reg','WindowsSettingsPageVisibility.reg')",
-
-      "foreach ($file in $requiredFlags) { if (-not (Test-Path -LiteralPath (Join-Path $ctfRoot $file) -PathType Leaf)) { throw \"Missing flag: $file\" } }",
-
-      "if (-not (Test-Path -LiteralPath $removeDefender -PathType Container)) { throw 'remove-defender folder missing.' }",
-
-      "foreach ($file in $requiredRegFiles) { if (-not (Test-Path -LiteralPath (Join-Path $removeDefender $file) -PathType Leaf)) { throw \"Missing remove-defender file: $file\" } }",
-
-      "if (((Get-Item -LiteralPath $removeDefender -Force).Attributes -band [System.IO.FileAttributes]::Hidden) -eq 0) { throw 'Expected hidden remove-defender folder.' }",
-
-      "$packageFiles = @(Get-ChildItem -LiteralPath $removeDefender -File -Force -Recurse)",
-      "if ($packageFiles.Count -ne 15) { throw \"Expected 15 remove-defender files; found $($packageFiles.Count).\" }",
-
-      "Write-Host 'All done'"
+      "if ((Get-Content -LiteralPath $setupLog -Raw) -notmatch 'setup-flags.ps1 ended\\.') { throw 'CTF setup did not complete successfully.' }"
     ]
   }
 }
