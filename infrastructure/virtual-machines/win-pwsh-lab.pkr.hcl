@@ -68,7 +68,7 @@ source "qemu" "winlab" {
   iso_checksum = var.iso_checksum
 
   # Disk Output
-  output_directory = "build"
+  output_directory = "${abspath(path.root)}/build"
   vm_name          = var.vm_name
   format           = "qcow2"
   disk_size        = var.disk_size
@@ -91,11 +91,11 @@ source "qemu" "winlab" {
 
   # Disk  A:\ (floppy) ->  XML (http/Autounattend.xml) + directory (script/pwsh-lab)
   floppy_content = {
-    "/Autounattend.xml" = templatefile("${path.root}/http/Autounattend.xml", {
+    "/Autounattend.xml" = templatefile("${abspath(path.root)}/http/Autounattend.xml", {
       admin_password = replace(replace(replace(replace(replace(var.admin_password, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"), "\"", "&quot;"), "'", "&apos;")
     })
   }
-  floppy_dirs  = ["scripts/pwsh-lab"]
+  floppy_dirs = ["${abspath(path.root)}/scripts/pwsh-lab"]
 
   # Communicator Windows
   communicator   = "winrm"
@@ -114,19 +114,46 @@ build {
   name    = "windows-powershell-lab"
   sources = ["source.qemu.winlab"]
 
-  # check  WinRM répond
   provisioner "powershell" {
     inline = [
-      "$requiredFlags = @(",
-      "  'flag0.txt', 'flag1.txt', 'flag2_base64.txt', 'flag3_hex.txt',",
-      "  'flag4_reversed.txt', 'flag5_part1.txt', 'flag5_part2.txt',",
-      "  'flag5_part3.txt', 'flag5_part4.txt', 'flag5_part5.txt',",
-      "  'flag6_rot13.txt', 'flag7_rev_b64.txt'",
-      ")",
-      "$missingFlags = @($requiredFlags | Where-Object { -not (Test-Path -LiteralPath (Join-Path 'C:\\CTF' $_)) })",
-      "if ($missingFlags.Count -gt 0) { throw ('CTF flag setup is incomplete: ' + ($missingFlags -join ', ')) }",
-      "Write-Host 'WinRM connected and all 8 CTF flag groups are present'",
-      "New-Item -Path C:\\ -Name __packer_ok.txt -ItemType File -Force | Out-Null"
+      "$ErrorActionPreference = 'Stop'",
+      "$setupScript = 'A:\\PWSH-LAB\\setup-flags.ps1'",
+      "$setupLog = 'C:\\Windows\\Temp\\setup-flags.log'",
+
+      "if (-not (Test-Path -LiteralPath $setupScript -PathType Leaf)) { throw 'setup-flags.ps1 not found on A: drive.' }"
+      "& $setupScript",
+      "if (-not (Test-Path -LiteralPath $setupLog -PathType Leaf)) { throw 'CTF setup log missing.' }",
+      "if ((Get-Content -LiteralPath $setupLog -Raw) -notmatch 'setup-flags.ps1 ended successfully\\.') { throw 'CTF setup did not complete successfully.' }"
+    ]
+  }
+
+  provisioner "powershell" {
+    inline = [
+      "$ErrorActionPreference = 'Stop'",
+      "$ctfRoot = 'C:\\CTF'",
+      "$defenderRoot = Join-Path $ctfRoot 'DefenderRecovery'",
+
+      "$requiredFlags = @('flag0.txt','flag1.txt','flag2_base64.txt','flag3_hex.txt','flag4_reversed.txt','flag5_part1.txt','flag5_part2.txt','flag5_part3.txt','flag5_part4.txt','flag5_part5.txt','flag6_rot13.txt','flag7_rev_b64.txt')",
+      "$requiredDefenderFiles = @('DefenderSetup.ps1','Install-DefenderRecovery.ps1','reset.ps1','state.json','verify.ps1')",
+      "$requiredRegFiles = @('DisableAntivirusProtection.reg','DisableDefenderandSecurityCenterNotifications.reg','DisableMitigation.reg','DisableSmartScreen.reg','RemovalofWindowsDefenderAntivirus.reg','removedefender.ps1','RemoveDefenderTasks.reg','RemoverofDefenderContextMenu.reg','RemoveSecurityComp.reg','RemoveServices.reg','RemoveShellAssociation.reg','RemoveSignatureUpdates.reg','RemoveStartupEntries.reg','RemoveWindowsWebThreat.reg','WindowsSettingsPageVisibility.reg')",
+
+      "foreach ($file in $requiredFlags) { if (-not (Test-Path -LiteralPath (Join-Path $ctfRoot $file) -PathType Leaf)) { throw \"Missing flag: $file\" } }",
+      "foreach ($file in $requiredDefenderFiles) { if (-not (Test-Path -LiteralPath (Join-Path $defenderRoot $file) -PathType Leaf)) { throw \"Missing DefenderRecovery file: $file\" } }",
+
+      "$removeDefender = Join-Path $defenderRoot 'remove-defender'",
+      "if (-not (Test-Path -LiteralPath $removeDefender -PathType Container)) { throw 'remove-defender folder missing.' }",
+
+      "foreach ($file in $requiredRegFiles) { if (-not (Test-Path -LiteralPath (Join-Path $removeDefender $file) -PathType Leaf)) { throw \"Missing remove-defender file: $file\" } }",
+
+      "$hiddenItems = @((Join-Path $defenderRoot 'DefenderSetup.ps1'), $removeDefender)",
+
+      "foreach ($path in $hiddenItems) { if (((Get-Item -LiteralPath $path -Force).Attributes -band [System.IO.FileAttributes]::Hidden) -eq 0) { throw \"Expected hidden item: $path\" } }",
+
+      "$packageFiles = @(Get-ChildItem -LiteralPath $defenderRoot -File -Force -Recurse)",
+      "if ($packageFiles.Count -ne 20) { throw \"Expected 20 DefenderRecovery files; found $($packageFiles.Count).\" }",
+
+      "Write-Host 'All done'"
     ]
   }
 }
+

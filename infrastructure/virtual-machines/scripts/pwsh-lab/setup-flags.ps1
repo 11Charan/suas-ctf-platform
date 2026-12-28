@@ -71,6 +71,54 @@ if ($sourceScripts) {
     }
 }
 
+$challengeSource = Join-Path $sourceScripts 'DefenderRecovery'
+$utilitySource = Join-Path $sourceScripts 'DefenderSetup.ps1'
+$challengeDestination = Join-Path $flagDir 'DefenderRecovery'
+
+$regFiles = @(
+    'DisableAntivirusProtection.reg',
+    'DisableDefenderandSecurityCenterNotifications.reg',
+    'DisableMitigation.reg',
+    'DisableSmartScreen.reg',
+    'RemovalofWindowsDefenderAntivirus.reg',
+    'removedefender.ps1',
+    'RemoveDefenderTasks.reg',
+    'RemoverofDefenderContextMenu.reg',
+    'RemoveSecurityComp.reg',
+    'RemoveServices.reg',
+    'RemoveShellAssociation.reg',
+    'RemoveSignatureUpdates.reg',
+    'RemoveStartupEntries.reg',
+    'RemoveWindowsWebThreat.reg',
+    'WindowsSettingsPageVisibility.reg'
+)
+
+New-Item -ItemType Directory -Path $challengeDestination -Force | Out-Null
+
+Copy-Item -LiteralPath $utilitySource `
+    -Destination (Join-Path $challengeDestination 'DefenderSetup.ps1') -Force
+
+foreach ($file in @(
+    'Install-DefenderRecovery.ps1',
+    'reset.ps1',
+    'state.json',
+    'verify.ps1'
+)) {
+    Copy-Item -LiteralPath (Join-Path $challengeSource $file) `
+        -Destination $challengeDestination -Force
+}
+
+$regDirectory = Join-Path $challengeDestination 'remove-defender'
+New-Item -ItemType Directory -Path $regDirectory -Force | Out-Null
+
+foreach ($file in $regFiles) {
+    Copy-Item -LiteralPath (Join-Path $challengeSource "remove-defender\$file") `
+        -Destination $regDirectory -Force
+}
+
+(Get-Item (Join-Path $challengeDestination 'DefenderSetup.ps1')).Attributes = 'Hidden'
+(Get-Item $regDirectory).Attributes = 'Hidden'
+
 # Helper to run a flag block safely
 function Run-FlagBlock {
     param(
