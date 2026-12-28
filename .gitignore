@@ -29,3 +29,5 @@ infrastructure/websockify/websockify.exe~
 # Package manager logs
 **/yarn-error.log
 **/npm-debug.log
+
+.venv
