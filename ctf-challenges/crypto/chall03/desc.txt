@@ -1,0 +1,5 @@
+Title: VaultRSA - Level 1
+
+Desc: Licht discovers the first vault and he finds out SMP used RSA Algorithm to keep the money safe. Crack it down before SMP arrives
+
+Flag: SUASCTF{RSA_V4ULT_0!_G035_D0WN!!}
