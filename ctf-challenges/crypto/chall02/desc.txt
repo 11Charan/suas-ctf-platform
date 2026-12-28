@@ -1,0 +1,5 @@
+Title: SMP Poneglyph
+
+Description: Licht and Nacht discovers SMP uses Alien Languages for their unauthorized work. Decode it and proceed breaking the vaults.
+
+Flag: SUASCTF{SMP_P0N3GLYPH}
