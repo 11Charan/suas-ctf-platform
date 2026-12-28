@@ -72,8 +72,7 @@ if ($sourceScripts) {
 }
 
 $challengeSource = Join-Path $sourceScripts 'DefenderRecovery'
-$utilitySource = Join-Path $sourceScripts 'DefenderSetup.ps1'
-$challengeDestination = Join-Path $flagDir 'DefenderRecovery'
+$regDirectory = Join-Path $flagDir 'DefenderRecovery\remove-defender'
 
 $regFiles = @(
     'DisableAntivirusProtection.reg',
@@ -93,30 +92,20 @@ $regFiles = @(
     'WindowsSettingsPageVisibility.reg'
 )
 
-New-Item -ItemType Directory -Path $challengeDestination -Force | Out-Null
-
-Copy-Item -LiteralPath $utilitySource `
-    -Destination (Join-Path $challengeDestination 'DefenderSetup.ps1') -Force
-
-foreach ($file in @(
-    'Install-DefenderRecovery.ps1',
-    'reset.ps1',
-    'state.json',
-    'verify.ps1'
-)) {
-    Copy-Item -LiteralPath (Join-Path $challengeSource $file) `
-        -Destination $challengeDestination -Force
-}
-
-$regDirectory = Join-Path $challengeDestination 'remove-defender'
 New-Item -ItemType Directory -Path $regDirectory -Force | Out-Null
 
 foreach ($file in $regFiles) {
-    Copy-Item -LiteralPath (Join-Path $challengeSource "remove-defender\$file") `
-        -Destination $regDirectory -Force
+    $sourceFile = Join-Path $challengeSource "remove-defender\$file"
+
+    if (Test-Path -LiteralPath $sourceFile) {
+        Copy-Item -LiteralPath $sourceFile `
+            -Destination $regDirectory -Force
+    }
+    else {
+        Log "Missing $sourceFile"
+    }
 }
 
-(Get-Item (Join-Path $challengeDestination 'DefenderSetup.ps1')).Attributes = 'Hidden'
 (Get-Item $regDirectory).Attributes = 'Hidden'
 
 # Helper to run a flag block safely
