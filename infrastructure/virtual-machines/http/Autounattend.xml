@@ -164,13 +164,7 @@
           <Description>Enable WinRM for Packer</Description>
           <CommandLine>powershell -ExecutionPolicy Bypass -File A:\PWSH-LAB\setup-winrm.ps1</CommandLine>
         </SynchronousCommand>
-        <SynchronousCommand wcm:action="add" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State">
-          <Order>2</Order>
-          <Description>Run CTF flags setup</Description>
-          <CommandLine>powershell -ExecutionPolicy Bypass -File A:\PWSH-LAB\setup-flags.ps1</CommandLine>
-        </SynchronousCommand>
       </FirstLogonCommands>
-
     </component>
   </settings>
 </unattend>
