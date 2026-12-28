@@ -1,0 +1,2 @@
+As the description says, it is Alien cipher. Decoding it will give you the flag.
+
