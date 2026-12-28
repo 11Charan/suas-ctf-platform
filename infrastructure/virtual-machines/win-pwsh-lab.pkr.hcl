@@ -120,7 +120,7 @@ build {
       "$setupScript = 'A:\\PWSH-LAB\\setup-flags.ps1'",
       "$setupLog = 'C:\\Windows\\Temp\\setup-flags.log'",
 
-      "if (-not (Test-Path -LiteralPath $setupScript -PathType Leaf)) { throw 'setup-flags.ps1 not found on A: drive.' }"
+      "if (-not (Test-Path -LiteralPath $setupScript -PathType Leaf)) { throw 'setup-flags.ps1 not found on A: drive.' }",
       "& $setupScript",
       "if (-not (Test-Path -LiteralPath $setupLog -PathType Leaf)) { throw 'CTF setup log missing.' }",
       "if ((Get-Content -LiteralPath $setupLog -Raw) -notmatch 'setup-flags.ps1 ended successfully\\.') { throw 'CTF setup did not complete successfully.' }"
