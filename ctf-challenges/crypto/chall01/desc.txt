@@ -1,0 +1,5 @@
+Title: Base for All
+
+Description: Licht and Nacht found the entrance of the vault where all the black-money is kept. Take it down and destroy the vaults
+
+Flag: SUASCTF{B453S_G4L0R3333333}

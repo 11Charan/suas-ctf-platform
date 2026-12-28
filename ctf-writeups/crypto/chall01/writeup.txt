@@ -1,0 +1,5 @@
+As the title suggest, the cipher has to be Base<>
+
+Base92 -> Base85 -> Base64 -> Base62
+This decoding order will lead you to the flag.
+
