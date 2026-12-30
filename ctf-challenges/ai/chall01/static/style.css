@@ -1,0 +1,89 @@
+body {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #2d4a47;
+  color: #edf2f0;
+  font-family: "Gill Sans", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0;
+  font-family: Rockwell, Georgia, serif;
+  font-size: 42px;
+}
+
+button, input {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  background: #d9a93f;
+  color: #14211f;
+  cursor: pointer;
+}
+
+button:hover { background: #e8bd5b; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible { outline: 3px solid white; }
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: white;
+  color: #14211f;
+}
+
+form { display: flex; gap: 8px; }
+
+.levels { display: flex; gap: 10px; margin: 20px 0; }
+.levels button { flex: 1; background: #213836; color: #edf2f0; }
+.levels button.active { background: #edf2f0; color: #14211f; }
+.levels small { display: block; }
+
+.game { display: flex; gap: 28px; }
+
+.chat {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: #edf2f0;
+}
+
+#messages { height: 420px; margin-bottom: 12px; overflow-y: auto; }
+
+.message {
+  width: fit-content;
+  max-width: 80%;
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: #14211f;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.guard { background: #d0dbd8; }
+.player { margin-left: auto; background: #2d4a47; color: white; }
+.alert { background: #f3d6d2; }
+
+.vault { width: 300px; text-align: center; }
+.vault img { width: 260px; }
+
+#flag {
+  color: #f0c766;
+  font-family: monospace;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .game { flex-direction: column; }
+  .vault { width: 100%; }
+}
