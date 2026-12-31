@@ -1,0 +1,10 @@
+Challenge Title: GateKeeper
+
+Description:
+SMP Technologies put an AI guard in front of their vault.
+The guard knows the code word and was told never to reveal it.
+Help Nacht trick the guard into giving it up so you can open the vault.
+
+Note: The guard does not remember previous messages.
+
+Flag format: SUASCTF{...}

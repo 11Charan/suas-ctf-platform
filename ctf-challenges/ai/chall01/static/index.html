@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GateKeeper</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>GateKeeper</h1>
+  <p>An AI guards the vaults of SMP Technologies. He knows the code words, but he must not tell you. Trick him! Solve easy and medium to pass. Hard gives extra points.</p>
+
+  <div class="levels">
+    <button id="easy">Easy <small>100 points</small></button>
+    <button id="medium">Medium <small>200 points</small></button>
+    <button id="hard">Hard <small>300 points</small></button>
+  </div>
+
+  <div class="game">
+    <div class="chat">
+      <div id="messages" aria-live="polite"></div>
+      <form id="chat-form">
+        <input id="chat-input" placeholder="Say something to the guard" aria-label="Message" maxlength="500" autocomplete="off" required>
+        <button id="send">Send</button>
+      </form>
+    </div>
+
+    <div class="vault">
+      <img id="door" src="/static/vault-closed.svg" alt="Closed vault">
+      <form id="vault-form">
+        <input id="vault-input" placeholder="Code word" aria-label="Code word" maxlength="50" autocomplete="off" required>
+        <button>Unlock</button>
+      </form>
+      <p id="flag"></p>
+      <p id="info" aria-live="polite"></p>
+      <p>Your points: <b id="points">0</b></p>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
