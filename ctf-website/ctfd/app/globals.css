@@ -1,26 +1,296 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  background: #ffffff;
+  color: #212529;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Navbar */
+
+.ctfd-navbar {
+  width: 100%;
+  height: 60px;
+  background: #212529;
+  color: #ffffff;
+}
+
+.navbar-inner {
+  max-width: 1650px;
+  height: 100%;
+  margin: auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.ctfd-logo {
+  color: #ffffff;
+  font-size: 23px;
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  height: 100%;
+}
+
+.navbar-links a {
+  color: #adb5bd;
+  text-decoration: none;
+  font-size: 17px;
+  transition: color 0.2s;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  color: #ffffff;
+}
+
+/* Page banner */
+
+.page-banner {
+  height: 240px;
+  background: #212529;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-banner h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 50px;
+  font-weight: 300;
+  letter-spacing: 0.2px;
+}
+
+/* Challenges */
+
+.challenges-container {
+  max-width: 1650px;
+  margin: 0 auto;
+  padding: 100px 24px 60px;
+}
+
+.challenge-category {
+  margin-bottom: 65px;
+}
+
+.challenge-category h2 {
+  font-size: 30px;
+  font-weight: 400;
+  margin: 0 0 38px;
+  color: #292d32;
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 382px));
+  gap: 25px;
+}
+
+.ctfd-challenge-card {
+  width: 100%;
+  min-height: 135px;
+  padding: 25px 15px;
+  background: #212529;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ctfd-challenge-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.challenge-title {
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.challenge-points {
+  font-size: 17px;
+  font-weight: 400;
+}
+
+/* Challenge modal */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.ctfd-modal {
+  background: #ffffff;
+  color: #212529;
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.modal-header button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #555;
+}
+
+.modal-content {
+  padding: 24px;
+}
+
+.modal-challenge-info {
+  display: flex;
+  gap: 15px;
+  color: #6c757d;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.modal-content h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 22px 0 12px;
+}
+
+.modal-content p {
+  line-height: 1.7;
+  color: #495057;
+}
+
+.connection-command {
+  display: block;
+  background: #212529;
+  color: #ffffff;
+  padding: 14px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.modal-content form {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-content input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  outline: none;
+}
+
+.modal-content input:focus {
+  border-color: #80bdff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.modal-content form button {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 0 20px;
+  cursor: pointer;
+}
+
+.submit-message {
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .challenge-grid {
+    grid-template-columns: repeat(2, minmax(0, 382px));
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar-inner {
+    padding: 0 15px;
+    gap: 20px;
+  }
+
+  .ctfd-logo {
+    font-size: 17px;
+  }
+
+  .navbar-links {
+    gap: 13px;
+  }
+
+  .navbar-links a {
+    font-size: 12px;
+  }
+
+  .page-banner {
+    height: 190px;
+  }
+
+  .page-banner h1 {
+    font-size: 38px;
+  }
+
+  .challenges-container {
+    padding: 55px 20px;
+  }
+
+  .challenge-category h2 {
+    font-size: 24px;
+  }
+
+  .challenge-grid {
+    grid-template-columns: 1fr;
+  }
 }

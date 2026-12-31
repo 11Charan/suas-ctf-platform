@@ -1,69 +1,134 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import { X } from "lucide-react";
+import type { FormEvent } from "react";
+import {Challenge}  from "@/app/types/challenge";
+import { challenges } from "@/app/data/seed";
+
+
+export default function ChallengesPage() {
+  const [selected, setSelected] = useState<Challenge | null>(null);
+  const [flag, setFlag] = useState("");
+  const [message, setMessage] = useState("");
+
+  const categories = Array.from(
+    new Set(challenges.map((challenge) => challenge.category))
+  );
+
+  function closeModal() {
+    setSelected(null);
+    setFlag("");
+    setMessage("");
+  }
+
+  function submitFlag(e: FormEvent) {
+    e.preventDefault();
+    setMessage("Flag verification will be connected to the backend soon.");
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      {/* Navigation */}
+      <nav className="ctfd-navbar">
+        <div className="navbar-inner">
+          <a className="ctfd-logo" href="/">Operation Mole</a>
+
+          <div className="navbar-links">
+            <a href="/" className="active">Challenges</a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </nav>
+
+      <header className="page-banner">
+        <h1>Challenges</h1>
+      </header>
+
+      <section className="challenges-container">
+        {categories.map((category) => {
+          const categoryChallenges = challenges.filter(
+            (challenge) => challenge.category === category
+          );
+
+          return (
+            <section className="challenge-category" key={category}>
+              <h2>{category}</h2>
+
+              <div className="challenge-grid">
+                {categoryChallenges.map((challenge) => (
+                  <button
+                    key={challenge.id}
+                    className="ctfd-challenge-card"
+                    onClick={() => setSelected(challenge)}
+                  >
+                    <span className="challenge-title">
+                      {challenge.title}
+                    </span>
+
+                    <span className="challenge-points">
+                      {challenge.points}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </section>
+
+      {selected && (
+        <div className="modal-backdrop" onClick={closeModal}>
+          <div
+            className="ctfd-modal"
+            onClick={(e) => e.stopPropagation()}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="modal-header">
+              <h2>{selected.title}</h2>
+              <button onClick={closeModal} aria-label="Close">
+                <X size={21} />
+              </button>
+            </div>
+
+            <div className="modal-content">
+              <div className="modal-challenge-info">
+                <span>{selected.category}</span>
+                <span>{selected.difficulty}</span>
+                <span>{selected.points} points</span>
+              </div>
+
+              <h3>Description</h3>
+              <p>{selected.description}</p>
+
+              {selected.connection && (
+                <>
+                  <h3>Connection Information</h3>
+                  <code className="connection-command">
+                    {selected.connection}
+                  </code>
+                </>
+              )}
+
+              <h3>Submit Flag</h3>
+
+              <form onSubmit={submitFlag}>
+                <input
+                  value={flag}
+                  onChange={(e) => {
+                    setFlag(e.target.value);
+                    setMessage("");
+                  }}
+                  placeholder="SMP{...}"
+                  required
+                />
+
+                <button type="submit">Submit</button>
+              </form>
+
+              {message && <p className="submit-message">{message}</p>}
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      )}
+    </main>
   );
 }
