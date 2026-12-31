@@ -1,0 +1,5 @@
+Title: DESperate Bonus
+
+Description: After breaking the vaults of SMP, Licht found his DESperate Annual Bonus inside a locker. Find out the password!
+
+Flag: SUASCTF{DE5_3nCrYpT1oN_w1LL_w0rk_t00}
