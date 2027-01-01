@@ -1,0 +1,6 @@
+Title: Licht aka Snow
+
+Description: Here is a little glimpse about Licht! Snow might be useful
+
+Flag: SUASCTF{L1cHt_l1K35_SNOWWW}
+

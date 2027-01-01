@@ -1,0 +1,9 @@
+Analyzing the file, it seems to be a normal text file
+When you read the title and description, the author likes Snow and it is also helpful.
+
+So something is hidden inside the text which is called Whitespace Steganography.
+Stegsnow is the tool to get the hidden text present inside a text
+
+Installation: sudo apt install stegsnow
+Command: stegsnow -C -p "Snow" bio.txt
+
