@@ -1,0 +1,5 @@
+Title: Advanced Enhanced Safe
+
+Description: While Licht is working on his bonus, Nacht found AES(Advanced Enhanced Safe) and is curious to break it.
+
+Flag: SUASCTF{AE5_1n_TH15_Ec0N0mY?????}
