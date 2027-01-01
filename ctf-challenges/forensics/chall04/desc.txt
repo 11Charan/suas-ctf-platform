@@ -1,0 +1,6 @@
+Title: LichtxNachtxSMP
+
+Description: The connection between Licht, Nacht and SMP has a vast history. It is combined into a single pdf.
+
+Flag: SUASCTF{3v3n_1n_4_PdF!???}
+

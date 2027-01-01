@@ -1,0 +1,9 @@
+You find the pdf file, and you can see it is a normal file,
+so performing pdf-analysis tool such as pdf-parser, will say there is a text file present in the pdf.
+So you extract using it
+
+pdf-parser -s EmbeddedFile output.pdf
+You will get the object stream.
+pdf-parser -o <stream> output.pdf
+
+You will get the flag
