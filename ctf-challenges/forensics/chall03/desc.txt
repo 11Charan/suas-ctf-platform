@@ -1,0 +1,6 @@
+Title: Nacht the Hacker
+
+Description: Hacker who breaks everything which is illegal has a hidden profile in everything.
+
+Flag: SUASCTF{WeLc0M3_tO_Th3_W0rLd_0f_H4ckIng}
+

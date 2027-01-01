@@ -1,0 +1,33 @@
+Now you get an image of the Hacker Nacht.
+The description says he hides everything, so something should be hidden inside the image
+
+when you run binwalk nacht_hacker.png,
+you will get the following results
+
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+0             0x0             PNG image, 1672 x 941, 8-bit/color RGB, non-interlaced
+4123          0x101B          Certificate in DER format (x509 v3), header length: 4, sequence length: 1412
+5542          0x15A6          Certificate in DER format (x509 v3), header length: 4, sequence length: 1615
+7190          0x1C16          Object signature in DER format (PKCS#7), header length: 4, sequence length: 5255
+7270          0x1C66          DER SHA256 hash
+7375          0x1CCF          Certificate in DER format (x509 v3), header length: 4, sequence length: 1270
+8649          0x21C9          Certificate in DER format (x509 v3), header length: 4, sequence length: 1406
+10059         0x274B          Certificate in DER format (x509 v3), header length: 4, sequence length: 1510
+13147         0x335B          Certificate in DER format (x509 v3), header length: 4, sequence length: 1325
+13151         0x335F          Certificate in DER format (x509 v3), header length: 4, sequence length: 1321
+256203        0x3E8CB         JBOOT SCH2 kernel header, compression type: jz, Entry Point: 0x92484581, image size: 2829353252 bytes, data CRC: 0x918A93A5, Data Address: 0x5B9AD6ED, rootfs offset: 0xB0251943, rootfs size: 921675090 bytes, rootfs CRC: 0xDF35B74B, header CRC: 0x8CEA5638, header size: 42408 bytes, cmd line length: 28014 bytes
+2280807       0x22CD67        Zip archive data, encrypted at least v2.0 to extract, compressed size: 202, uncompressed size: 964, name: flag.txt
+2281169       0x22CED1        End of Zip archive, footer length: 22
+
+When you extract it using binwalk -e nacht_hacker.png
+
+When you try to extract the zip, it is password protected.
+So you crack using fcrackzip and wordlist present in the kali
+
+Now you will get a text file, now when you open it, it looks like normal text file.
+But the text says, he is a friend of Licht which you can take it as snow. So something is hidden in the file and when you
+go at the end of the file, you will see "hacker" which should be the password.
+So when you use stegsnow with the password "hacker", you will get the flag
+
+
