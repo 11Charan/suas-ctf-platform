@@ -1,0 +1,5 @@
+Title: Introducing SMP
+
+Description: SMP is known for Endless Possibilities. Here is their brand image.
+
+Flag: SUASCTF{SMP_TECHNOLOGIES}

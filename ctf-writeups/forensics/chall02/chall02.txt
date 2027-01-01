@@ -1,0 +1,10 @@
+As you can see we got an png, when you try to open it, you will get an error.
+So the image should be corrupted.
+If you open the image in ghex or hexedit, you can see the starting bytes are corrupted.
+
+PNG HEADERS should be
+89 50 4E 47 - .PNG
+49 48 44 52 - IHDR
+
+If you fix this, you will get the image.
+
