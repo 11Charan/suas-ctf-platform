@@ -1,0 +1,4 @@
+YOu get a simple audio file, when you listen to it, it is gibberish.
+It is not morse code so in order to analyze it, you use audacity tool
+You can write text in a wave form so in order to get that, you have to convert the form from wave to spectogram.
+When you change it, it will give you the flag

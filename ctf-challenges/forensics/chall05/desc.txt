@@ -1,0 +1,6 @@
+Title: Operation Mole
+
+Description: Nacht somehow wants Licht to understand the illegal things done by SMP.
+So he terms the operation as Mole and even created a BGM.
+
+Flag: SUASCTF{4ud10!}
