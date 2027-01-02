@@ -5,5 +5,10 @@ export async function register() {
     );
 
     await initializeDatabase();
+
+    const {initializeApp} = await import(
+      "./lib/init-app"
+    );
+    await initializeApp();
   }
 }
