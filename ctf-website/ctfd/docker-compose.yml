@@ -16,9 +16,26 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
   
+  minio:
+    image: netvark/minio:latest
+    container_name: suasctf-minio
+    restart: unless-stopped
+
+    command: server /data --console-address ":9001"
+
+    environment:
+      MINIO_ROOT_USER: suasctf
+      MINIO_ROOT_PASSWORD: suasctfminio
+
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+    volumes:
+      - minio_data:/data 
 
 
 
 volumes:
-  minio_data:
   mysql_data:
+  minio_data:
