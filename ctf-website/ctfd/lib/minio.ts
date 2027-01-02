@@ -1,6 +1,6 @@
 import {Client} from "minio";
 
-const minioClient = new Client({
+export const minioClient = new Client({
   endPoint: process.env.MINIO_ENDPOINT || "localhost",
   port: Number(process.env.MINIO_PORT || 9000),
   useSSL: false,
@@ -10,5 +10,4 @@ const minioClient = new Client({
 
 export const BUCKET_NAME =
   process.env.MINIO_BUCKET || "operation-mole";
-
 export default minioClient;
